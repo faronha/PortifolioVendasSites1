@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor Elegante - Restaurante Premium</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background-color: #0a0a0a;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 80px;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #d4af37;
+      letter-spacing: 2px;
+    }
+
+    .hamburger {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      width: 30px;
+      height: 2.5px;
+      background: #d4af37;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(10px, 10px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(10px, -10px);
+    }
+
+    /* Menu Hambúrguer em Tela Cheia */
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      display: none;
+      z-index: 99;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .menu-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .menu-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      padding: 80px 40px 40px 40px;
+    }
+
+    .menu-list {
+      list-style: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .menu-list li a {
+      font-size: 2.5rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .menu-list li a:hover {
+      color: #d4af37;
+    }
+
+    .menu-list li a::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #d4af37;
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+
+    .menu-list li a:hover::after {
+      width: 60%;
+      left: 20%;
+    }
+
+    .menu-social {
+      display: flex;
+      gap: 25px;
+      margin-top: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+
+    .social-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+      background: #d4af37;
+      color: #0a0a0a;
+      transform: scale(1.1);
+    }
+
+    .whatsapp-btn {
+      padding: 15px 40px;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Main Content */
+    main {
+      margin-top: 80px;
+      min-height: 100vh;
+    }
+
+    /* Hero Section */
+    #hero {
+      height: 60vh;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(212, 175, 55, 0.15)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      color: #d4af37;
+      margin-bottom: 20px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      opacity: 1 !important;
+    }
+
+    .hero-text p {
+      font-size: 1.3rem;
+      color: #ccc;
+      max-width: 600px;
+      opacity: 1 !important;
+    }
+
+    /* Section de Navegação Visual */
+    #navegacao {
+      padding: 100px 40px;
+      background: #0a0a0a;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .nav-card {
+      position: relative;
+      height: 400px;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #1a1a1a;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+      opacity: 1 !important;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      opacity: 1 !important;
+    }
+
+    .nav-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .nav-card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-card:hover .nav-card-overlay {
+      opacity: 1;
+    }
+
+    .nav-card-label {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #d4af37;
+      margin-bottom: 10px;
+    }
+
+    .nav-card-desc {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      padding: 60px 40px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #d4af37;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-social a {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      color: #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      border: 1px solid #d4af37;
+    }
+
+    .footer-social a:hover {
+      background: #d4af37;
+      color: #0a0a0a;
+      transform: scale(1.1);
+    }
+
+    .footer-whatsapp {
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .footer-whatsapp:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      header {
+        padding: 0 20px;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+      }
+
+      #navegacao {
+        padding: 60px 20px;
+      }
+
+      .nav-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .nav-card {
+        height: 300px;
+      }
+
+      .menu-list li a {
+        font-size: 1.8rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo">SABOR ELEGANTE</a>
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Menu em Tela Cheia -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-content">
+      <ul class="menu-list">
+        <li><a href="#espacos">Espaços</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#imprensa">Imprensa</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <div class="menu-social">
+        <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5511999999999" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <main>
+    <!-- Hero -->
+    <section id="hero">
+      <div class="hero-text">
+        <h1>Bem-vindo ao Sabor Elegante</h1>
+        <p>Uma jornada gastronômica de excelência, onde tradição encontra inovação</p>
+      </div>
+    </section>
+
+    <!-- Seção de Navegação Visual -->
+    <section id="navegacao">
+      <div class="nav-grid">
+        <!-- Espaços -->
+        <div class="nav-card" id="card-espacos">
+          <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Espaços">
+          <div class="nav-card-overlay">
+            <div class="nav-card-label">Espaços</div>
+            <div class="nav-card-desc">Conheça nossos ambientes sofisticados</div>
+          </div>
+        </div>
+
+        <!-- Menu -->
+        <div class="nav-card" id="card-menu">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Menu">
+          <div class="nav-card-overlay">
+            <div class="nav-card-label">Menu</div>
+            <div class="nav-card-desc">Descubra nossos pratos exclusivos</div>
+          </div>
+        </div>
+
+        <!-- Agenda -->
+        <div class="nav-card" id="card-agenda">
+          <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Agenda">
+          <div class="nav-card-overlay">
+            <div class="nav-card-label">Agenda</div>
+            <div class="nav-card-desc">Eventos e apresentações ao vivo</div>
+          </div>
+        </div>
+
+        <!-- Eventos -->
+        <div class="nav-card" id="card-eventos">
+          <img src="https://images.pexels.com/photos/36064583/pexels-photo-36064583.jpeg" alt="Eventos">
+          <div class="nav-card-overlay">
+            <div class="nav-card-label">Eventos</div>
+            <div class="nav-card-desc">Celebrações e jantares privados</div>
+          </div>
+        </div>
+
+        <!-- História -->
+        <div class="nav-card" id="card-historia">
+          <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="História">
+          <div class="nav-card-overlay">
+            <div class="nav-card-label">Nossa História</div>
+            <div class="nav-card-desc">Décadas de tradição e paixão</div>
+          </div>
+        </div>
+
+        <!-- Imprensa -->
+        <div class="nav-card" id="card-imprensa">
+          <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Imprensa">
+          <div class="nav-card-overlay">
+            <div class="nav-card-label">Imprensa</div>
+            <div class="nav-card-desc">Destaques e reconhecimentos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">SABOR ELEGANTE</div>
+      <div class="footer-social">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5511999999999" class="footer-whatsapp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Menu Hambúrguer
+    const hamburger = document.getElementById('hamburger');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      menuOverlay.classList.toggle('active');
+
+      if (menuOverlay.classList.contains('active')) {
+        // Animar itens do menu com estado final correto
+        gsap.fromTo('.menu-list li', 
+          {
+            opacity: 0,
+            y: 50
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'power2.out'
+          }
+        );
+
+        // Animar botões de redes sociais
+        gsap.fromTo('.menu-social', 
+          {
+            opacity: 0,
+            y: 30
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            delay: 0.5,
+            ease: 'power2.out'
+          }
+        );
+      }
+    });
+
+    // Fechar menu ao clicar em um link
+    document.querySelectorAll('.menu-list li a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        menuOverlay.classList.remove('active');
+      });
+    });
+
+    // Animações de Entrada dos Cards com ScrollTrigger
+    gsap.fromTo('.nav-card',
+      {
+        opacity: 0,
+        y: 100
+      },
+      {
+        scrollTrigger: {
+          trigger: '#navegacao',
+          start: 'top center',
+          once: true
+        },
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: 'power2.out'
+      }
+    );
+
+    // Interações dos Cards
+    document.querySelectorAll('.nav-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const label = card.querySelector('.nav-card-label').textContent;
+        alert(`Bem-vindo à seção: ${label}`);
+      });
+    });
+
+    // Animação Hero - Garantir estado final correto
+    gsap.fromTo('.hero-text h1', 
+      {
+        opacity: 0,
+        y: 50
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        delay: 0.3,
+        ease: 'power2.out'
+      }
+    );
+
+    gsap.fromTo('.hero-text p', 
+      {
+        opacity: 0,
+        y: 50
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        delay: 0.6,
+        ease: 'power2.out'
+      }
+    );
+
+    // Garantir que imagens tenham opacity correta
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.nav-card img').forEach(img => {
+        img.style.opacity = '1';
+      });
+    });
+  </script>
+</body>
+</html>
